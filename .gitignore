@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+public/videos/*.mp4
+public/videos/活动拍摄.mp4
+public/videos/视频快剪.mp4
