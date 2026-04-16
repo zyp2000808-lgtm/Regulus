@@ -389,23 +389,21 @@ export default function Home() {
                     <div className="grid grid-cols-3 gap-3 mt-2">
                       {project.id === 5 ? (
                         [
-                          { id: '1', file: '个人纪录片.mp4', title: '个人纪录片' },
-                          { id: '2', file: '视频快剪.mp4', title: '视频快剪' },
-                          { id: '3', file: '活动拍摄.mp4', title: '活动拍摄' }
-                        ].map((video, idx) => (
+                          { id: '1', title: '个人纪录片', projectId: 1, category: 'knowledge' },
+                          { id: '2', title: '视频快剪', projectId: 2, category: 'brand' },
+                          { id: '3', title: '活动拍摄', projectId: 3, category: 'product' }
+                        ].map((item, idx) => (
                           <a 
                             key={idx} 
-                            href={`/video/${video.id}`}
+                            href={`/project/${item.projectId}?category=${item.category}&itemId=1`}
                             className="w-full aspect-square rounded-xl overflow-hidden relative cursor-pointer group block"
-                            title={video.title}
+                            title={item.title}
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <video 
-                              src={`/videos/${video.file}`} 
+                            <img 
+                              src={`${idx === 0 ? 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20video%20production%2C%20documentary%20style%2C%20cinematic%20lighting%2C%20high%20quality&image_size=square' : idx === 1 ? 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=video%20editing%20workflow%2C%20fast%20cut%20style%2C%20dynamic%20transitions%2C%20professional&image_size=square' : 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=event%20photography%2C%20corporate%20event%2C%20professional%20lighting%2C%20high%20quality&image_size=square'}`} 
                               alt={`${project.title} ${idx + 1}`} 
                               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                              controls
-                              preload="metadata"
                             />
                           </a>
                         ))
